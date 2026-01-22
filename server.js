@@ -34,15 +34,20 @@ app.get('/allpastry', async (req, res) => {
 
     } catch (err) {
         console.error(err);
-        res.status(500).json({message: 'Server error for allpastries'});
+        res.status(500).json({message: 'Server error for allpastry'});
     }
 });
 
 app.post('/addpastry', async (req,res) => {
-    const { book_name, book_pic} = req.body;
+
+    const { pastries_name, pastries_pic } = req.body;
+
     try {
         let connection = await mysql.createConnection(dbConfig);
-        await connection.execute('INSERT INTO pastries (pastries_name, pastries_pic) VALUES (?,?)', [pastries_name, pastries_pic]);
+        await connection.execute(
+            'INSERT INTO pastries (pastries_name, pastries_pic) VALUES (?,?)',
+            [pastries_name, pastries_pic]
+        );
         res.status(201).json({ message: 'Pastry '+pastries_name+' added successfully' });
 
     } catch (err) {
@@ -68,7 +73,6 @@ app.put("/updatepastry/:id", async (req, res) => {
         res.status(500).json({ message: "Server error - could not update pastry" });
     }
 });
-
 
 app.delete("/deletepastry/:id", async (req, res) => {
     const { id } = req.params;
